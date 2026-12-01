@@ -17,6 +17,7 @@ observers (repeater + meshcoretomqtt) ──MQTT:1883──▶ ┌────�
                                                     └─────────────────────────────────────────────────┘
                                          nginx: static landing page (landing/) ──────────:8091──▶ <domain>
                                          channel-stats: CoreScope API ─▶ landing/data/channels.json
+                                         activity-stats: CoreScope API ─▶ landing/data/activity.json
 ```
 
 | Path | What |
@@ -25,6 +26,7 @@ observers (repeater + meshcoretomqtt) ──MQTT:1883──▶ ┌────�
 | `config.example.json` | CoreScope config used by fwamesh.net, with the secrets replaced by placeholders |
 | `landing/` | Static landing page and observer guide. No build step. Site-wide URLs live in `landing/config.js` |
 | `stats/channel_stats.py` | Runs as the `channel-stats` service: every 10 minutes it ranks the channels observers heard in the last 7 days (from CoreScope's API) and writes `landing/data/channels.json` for the landing page |
+| `stats/activity_stats.py` | Runs as the `activity-stats` service: every 10 minutes it counts unique packets per day (total and by type) and nodes discovered per day, and writes `landing/data/activity.json` for the landing page charts (`landing/activity.js`) |
 | `overrides/build-corescope-index.sh` | Generates the analyzer's `index.html` from the pinned CoreScope image, adding the Umami tracker (and page views for its `#/` routes) when `UMAMI_MAP_WEBSITE_ID` is set in `.env` |
 | `overrides/build-supervisord-override.sh` | Generates a supervisor config from the pinned CoreScope image that adds `-poll-ms 250`, for lower live-map latency |
 
@@ -65,8 +67,13 @@ address so CoreScope's per-client limits work.
   `esri-darkgray-labels` is a good dark default.
 - **MQTT is anonymous** (CoreScope's bundled Mosquitto). That's simplest for observers, but anyone can publish.
   Add a Mosquitto password file or ACL if spoofed data becomes a problem.
-- **Landing page live stats** fetch `/api/stats` from the analyzer domain, which needs the landing origin listed
-  in `corsAllowedOrigins`.
+- **Landing page live stats** fetch `/api/stats` and `/api/packets` from the analyzer domain, which needs the landing
+  origin listed in `corsAllowedOrigins`. "Packets / 24h" counts unique packets (each transmission once), not
+  `/api/stats`' `packetsLast24h`, which counts every observer's copy.
+- **Activity charts:** packets per day (in the hero), node growth and traffic mix by packet type. Days follow the
+  `TZ` of the `activity-stats` service. CoreScope prunes old packets (`retention.packetDays`), so
+  `landing/data/activity.json` is the long-term history: the first run backfills what CoreScope still has, later runs
+  only recount yesterday and today. Back the file up; deleting it loses any days CoreScope has already pruned.
 - **Busiest channels:** the landing page lists the top 10 channels by unique messages over the last 24 hours and
   the last 7 days, including automated and test channels. Only channels CoreScope can decrypt are counted, so add
   local hashtag channels to `hashChannels`

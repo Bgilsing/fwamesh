@@ -21,6 +21,7 @@
   <script src="config.js"></script>
   <script defer src="/u/script.js" data-website-id="f075c9b5-c4b7-4cef-b8c3-381d0124e26e" data-host-url="/u" data-domains="fwamesh.net,www.fwamesh.net"></script>
   <script src="announce.js?v=20261120141215" defer></script>
+  <script src="activity.js?v=20261201" defer></script>
 </head>
 <body>
   <header class="top">
@@ -75,10 +76,52 @@
           one in your MeshCore app by typing its name. Private channels never appear here.
           <span id="chan-updated"></span> Channel missing? Tell us its name in <code>#nei</code>.</p>
       </div>
+
+      <div class="hero-activity" id="activity" hidden>
+        <div class="viz-head">
+          <h2>Packets per day <span>unique packets heard by FWA Mesh observers</span></h2>
+          <ul class="viz-legend hero">
+            <li><i class="viz-key bar"></i>Packets</li>
+            <li id="viz-packets-avg"><i class="viz-key line"></i>7-day average</li>
+          </ul>
+        </div>
+        <div class="viz" id="viz-packets"></div>
+        <p class="stats-note"><span id="viz-packets-sub"></span> Each transmission counts once, however many observers
+          heard it. Faded bars are partial days. <span id="viz-packets-updated"></span>
+          <a href="#activity-more">More mesh stats ↓</a></p>
+      </div>
     </div>
   </div>
 
   <main class="wrap">
+
+    <section id="activity-more" hidden>
+      <p class="eyebrow">Mesh activity</p>
+      <h2>How the mesh is growing, and what it's saying.</h2>
+      <div class="viz-cards">
+        <div class="card" id="viz-growth-card">
+          <h3>Mesh growth</h3>
+          <p id="viz-growth-sub"></p>
+          <ul class="viz-legend">
+            <li><i class="viz-key s1"></i>Repeaters</li>
+            <li><i class="viz-key s2"></i>Companions</li>
+            <li><i class="viz-key s3"></i>Room servers</li>
+          </ul>
+          <div class="viz" id="viz-growth"></div>
+          <p class="viz-note">Total nodes the observers have heard, by when each was first heard.</p>
+        </div>
+        <div class="card">
+          <h3>What the mesh is saying</h3>
+          <p id="viz-mix-sub"></p>
+          <ul class="viz-legend" id="viz-mix-legend"></ul>
+          <div class="viz" id="viz-mix"></div>
+          <details class="viz-table">
+            <summary>Show as a table</summary>
+            <div class="viz-table-scroll"><table id="viz-mix-table"></table></div>
+          </details>
+        </div>
+      </div>
+    </section>
 
     <section id="community">
       <p class="eyebrow">How it grows</p>
@@ -348,12 +391,19 @@ region allowf *</code></pre>
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (d) {
           var f = function (n) { return (n == null) ? "–" : Number(n).toLocaleString(); };
-          var v = { nodes: d.totalNodes, repeaters: d.counts && d.counts.repeaters,
-                    observers: d.totalObservers, pkts: d.packetsLast24h };
-          document.querySelectorAll("[data-stat]").forEach(function (e) { e.textContent = f(v[e.getAttribute("data-stat")]); });
+          var v = { nodes: d.totalNodes, repeaters: d.counts && d.counts.repeaters, observers: d.totalObservers };
+          document.querySelectorAll("[data-stat]").forEach(function (e) {
+            var k = e.getAttribute("data-stat"); if (k in v) e.textContent = f(v[k]);
+          });
           document.getElementById("stats").hidden = false;
           document.getElementById("stats-note").hidden = false;
         })
+        .catch(function () {});
+      // Unique packets (each transmission once), not /api/stats' packetsLast24h, which counts every observer's copy.
+      var since = new Date(Date.now() - 864e5).toISOString().replace(/\.\d+Z$/, "Z");
+      fetch(base + "/api/packets?limit=1&since=" + since, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { if (d.total != null) document.querySelector("[data-stat=pkts]").textContent = Number(d.total).toLocaleString(); })
         .catch(function () {});
     })();
   </script>

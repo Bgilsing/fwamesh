@@ -64,6 +64,26 @@ services:
     depends_on:
       - corescope
 
+  # Daily packets, traffic mix and node growth for the landing page charts. Reads CoreScope's API only.
+  # Its output (landing/data/activity.json) is also the long-term history: CoreScope prunes old packets.
+  activity-stats:
+    image: python:3.12-alpine
+    container_name: fwamesh-activity-stats
+    restart: unless-stopped
+    user: "1000:1000"
+    command: ["python", "-u", "/app/activity_stats.py"]
+    environment:
+      TZ: America/Indiana/Indianapolis   # days are counted in this time zone
+      CORESCOPE_API: http://corescope:3000
+      OUT: /out/activity.json
+      INTERVAL: "600"
+    volumes:
+      - ./stats/activity_stats.py:/app/activity_stats.py:ro
+      - ./landing/data:/out
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro   # the alpine image has no tz database
+    depends_on:
+      - corescope
+
   # Visitor analytics (https://umami.is). Privacy-friendly: no cookies, no personal data.
   # Dashboard on :8092 (stats.<domain>). The landing page sends visits through its own nginx at /u/.
   umami:
