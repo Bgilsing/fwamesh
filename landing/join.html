@@ -53,8 +53,9 @@
       <ul>
         <li>A MeshCore repeater (or observer) running firmware built with <code>MESH_PACKET_LOGGING=1</code>.
           LetsMesh token auth (optional, below) needs v1.8.0 or newer.</li>
-        <li>An always-on Linux or macOS machine (a Raspberry Pi is fine) with Python 3.11+, connected to the
-          repeater over USB.</li>
+        <li>A way to publish over MQTT: MeshCore observer firmware with Wi-Fi, OpenHop, or meshcoretomqtt on an
+          always-on Linux or macOS machine (a Raspberry Pi is fine, Python 3.11+) connected to the repeater over USB.
+          Only the first two can send <a href="#neighbors">neighbor reports</a>.</li>
         <li>Internet access from that machine to <code data-mqtt-host>mqtt.fwamesh.net</code> port
           <code data-mqtt-port>1883</code>.</li>
       </ul>
@@ -81,7 +82,59 @@
           <code>JXN</code> Jackson</td></tr>
       </table>
 
+      <h2 id="neighbors">Turn on neighbor reports</h2>
+      <p>Please turn on neighbor publishing for every observer. Once a day the observer sends its neighbor table
+        and the region scopes it has set up, and it asks each neighboring repeater over the air for that repeater's
+        scopes. The analyzer uses these reports to show which regions each repeater in the area serves, and which
+        repeaters can hear each other directly. The report goes to the same broker on the topic
+        <code>meshcore/&lt;IATA&gt;/&lt;your node key&gt;/neighbors</code>. It doesn't change how your node routes
+        traffic.</p>
+      <p>How to turn it on depends on what feeds the broker:</p>
+      <table>
+        <tr><th>MeshCore observer firmware (Gessaman or Dutch-MeshCore, Wi-Fi MQTT on the node)</th>
+          <td>On the serial console: <code>set mqtt.neighbors on</code>, then <code>reboot</code>. Older builds
+            don't have this command. If yours rejects it, update the firmware.</td></tr>
+        <tr><th>OpenHop</th>
+          <td>In the web UI, open Configuration, edit the FWA Mesh broker and switch <b>Publish Neighbours</b> on.
+            Also check that neighbor reports are enabled under Observer Setup (they are by default).</td></tr>
+        <tr><th>meshcoretomqtt</th>
+          <td>It can't send neighbor reports yet. Your packets still count. To send neighbor reports, move the
+            node to observer firmware or OpenHop (setups below).</td></tr>
+      </table>
+      <p>Check that it works: on the
+        <a data-umami-event="Open analyzer" data-umami-event-page="/#/observers" data-analyzer="/#/observers" href="#">observers page</a>,
+        the Neighbors column shows when your observer last reported and how many neighbors it named. Your observer's
+        detail page lists each neighbor with its scopes.</p>
+
+      <h2>Setup with observer firmware</h2>
+      <p>For a node running MeshCore observer firmware (Gessaman or Dutch-MeshCore) that publishes over its own
+        Wi-Fi. Type these on the serial console one at a time, then reboot. They use broker slot 4, which is empty
+        on a fresh install. If <code>get mqtt.status</code> shows slot 4 in use, use an empty slot instead.</p>
+<pre><code>set mqtt4.preset custom
+set mqtt4.server <span data-mqtt-host>mqtt.fwamesh.net</span>
+set mqtt4.port <span data-mqtt-port>1883</span>
+set mqtt.iata FWA
+set mqtt.neighbors on
+reboot</code></pre>
+      <p>Replace <code>FWA</code> with your area's code. The broker has no login, so leave the username and
+        password unset.</p>
+
+      <h2>Setup with OpenHop</h2>
+      <p>In the OpenHop web UI, go to Configuration, choose Add Broker and fill in:</p>
+      <table>
+        <tr><th>Format</th><td>Letsmesh (Meshcoretomqtt also works). Don't use <b>openHop</b>: it publishes to a
+          topic the analyzer doesn't read.</td></tr>
+        <tr><th>Transport</th><td>TCP</td></tr>
+        <tr><th>Host / Port</th><td><code data-mqtt-host>mqtt.fwamesh.net</code> / <code data-mqtt-port>1883</code></td></tr>
+        <tr><th>TLS, Use JWT Auth</th><td>Off. Leave username and password empty.</td></tr>
+        <tr><th>Retain Status</th><td>On</td></tr>
+        <tr><th>Publish Neighbours</th><td>On</td></tr>
+      </table>
+      <p>Set your area's code in the <b>IATA Code</b> field under Observer Setup.</p>
+
       <h2>Setup with meshcoretomqtt</h2>
+      <p>For a repeater attached over USB to a Linux or macOS machine. It doesn't send neighbor reports
+        (see above).</p>
       <ol>
         <li>Install <a href="https://github.com/Cisien/meshcoretomqtt">meshcoretomqtt</a> on the machine attached
           to your repeater:
