@@ -65,8 +65,15 @@ address so CoreScope's per-client limits work.
 - **Map:** defaults to CARTO Dark Matter for node contrast. CARTO needs a free key since 2026-08. A bad or missing
   key doesn't error: tiles come back stamped "API KEY REQUIRED", so check a tile by eye. With no key,
   `esri-darkgray-labels` is a good dark default.
-- **MQTT is anonymous** (CoreScope's bundled Mosquitto). That's simplest for observers, but anyone can publish.
-  Add a Mosquitto password file or ACL if spoofed data becomes a problem.
+- **MQTT is anonymous for observers** (CoreScope's bundled Mosquitto, `overrides/mosquitto.conf`). Anonymous clients
+  can read `meshcore/#` but write only observer topics (`meshcore/<IATA>/<node>/{packets,status,neighbors}`), via the
+  ACL in `mosquitto-auth/acl` (gitignored, with `mosquitto-auth/passwd`). Anything else needs a login, e.g. a
+  read-only partner-map account, or a [meshbot](https://github.com/Bgilsing/meshbot) account allowed to write only
+  `meshcore/client/<its key>/regions`. An observer can still forge another observer's data; that's the trade-off of
+  keeping observer setup login-free.
+- **Repeater regions:** `clientRegions` is on, so region answers published on `meshcore/client/<key>/regions` (by
+  meshbot's region collector or CoreDrive RX) land in the Scope Audit and the map's region filter, kept
+  `retention.clientRegionsDays` (180). Observer neighbor reports feed the same views.
 - **Landing page live stats** fetch `/api/stats` and `/api/packets` from the analyzer domain, which needs the landing
   origin listed in `corsAllowedOrigins`. "Packets / 24h" counts unique packets (each transmission once), not
   `/api/stats`' `packetsLast24h`, which counts every observer's copy.

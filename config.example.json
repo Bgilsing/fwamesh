@@ -24,7 +24,8 @@
   "retention": {
     "nodeDays": 7,
     "observerDays": 14,
-    "packetDays": 90
+    "packetDays": 90,
+    "clientRegionsDays": 180
   },
   "branding": {
     "siteName": "Fort Wayne Mesh",
@@ -218,5 +219,8 @@
   "corsAllowedOrigins": [
     "https://fwamesh.net",
     "https://www.fwamesh.net"
-  ]
+  ],
+  "clientRegions": {
+    "enabled": true
+  }
 }
