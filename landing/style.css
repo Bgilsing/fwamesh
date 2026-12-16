@@ -162,6 +162,13 @@ main.doc .gear-section h2 { margin-top: 0; }
 .gear-card[id] { scroll-margin-top: 24px; }
 #build-video h3 { margin: 28px 0 6px; }
 #build-video h3:first-of-type { margin-top: 8px; }
+.guide-feature { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; margin-top: 28px; max-width: 860px; }
+.guide-feature figure { margin: 0; }
+.guide-feature img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); transition: border-color .15s; }
+.guide-feature a:hover img { border-color: var(--accent); }
+.guide-feature figcaption { margin-top: 6px; font-size: .8rem; color: var(--muted); }
+.guide-feature h3 { margin-top: 0 !important; }
+@media (max-width: 700px) { .guide-feature { grid-template-columns: 1fr; } }
 
 /* Logo in the nav */
 nav .brand { display: flex; align-items: center; padding: 6px 0; }
