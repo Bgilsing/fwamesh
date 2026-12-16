@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="FWAMESH.net logo: the Fort Wayne skyline linked by mesh nodes, with FWAMESH, NEIMESH, OKIMESH">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=20261216120000">
+  <link rel="stylesheet" href="style.css?v=20261216130000">
   <script src="config.js"></script>
   <script defer src="/u/script.js" data-website-id="f075c9b5-c4b7-4cef-b8c3-381d0124e26e" data-host-url="/u" data-domains="fwamesh.net,www.fwamesh.net"></script>
   <script src="announce.js?v=20261120141215" defer></script>
@@ -53,10 +53,13 @@
       equipment for new community repeaters.</p>
 
     <section class="gear-section" id="build-video">
-      <p class="eyebrow">Watch the build</p>
-      <h2>Build a 1 W solar repeater</h2>
-      <p class="intro">A step-by-step build of a 1 W MeshCore repeater around the
-        <a href="#wismesh-booster">WisMesh High Power Booster Starter Kit</a>, using gear from this page.</p>
+      <p class="eyebrow">Build guides</p>
+      <h2>Build your own repeater</h2>
+      <p class="intro">Two step-by-step builds that use gear from this page: one on video, one written out with
+        photos.</p>
+      <h3>Video: a 1 W solar repeater</h3>
+      <p>A build of a 1 W MeshCore repeater around the
+        <a href="#wismesh-booster">WisMesh High Power Booster Starter Kit</a>.</p>
       <div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/fwE34oJQHA0" loading="lazy"
           title="MeshCore WisMesh High Power Booster Starter Kit DIY Repeater Build"
@@ -64,6 +67,13 @@
           referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <p class="video-link"><a data-umami-event="Video click" data-umami-event-item="1 W repeater build" href="https://youtu.be/fwE34oJQHA0" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+      <h3>Written guide: The People's Repeater</h3>
+      <p>A photo-illustrated student guide from CommputeThis's MeshCore 102 class at The Maker's Space. It turns a
+        Harbor Breeze solar light into a compact solar repeater with the
+        <a href="#xiao-kit">XIAO nRF52840 + Wio-SX1262 kit</a>, the <a href="#aceirmc-cn3065">CN3065 solar
+        charger</a>, <a href="#jst-ph2">JST PH2.0 leads</a>, and the <a href="#alfa-antenna">ALFA outdoor
+        antenna</a>, and walks through flashing, wiring, weatherproofing, and applying the NEIMesh settings.</p>
+      <p class="video-link"><a data-umami-event="Guide click" data-umami-event-item="MeshCore 102 People's Repeater" href="https://github.com/commputethis/TheMaker-sSpace_MeshCore102/blob/master/MeshCore102_StudentGuide.md" target="_blank" rel="noopener">Read the guide on GitHub ↗</a></p>
     </section>
 
     <section class="gear-section">
@@ -90,7 +100,7 @@
             itself, or pair it with your phone like any companion.</p>
           <span class="gear-go">View on Amazon ↗</span>
         </a>
-        <a class="gear-card" data-umami-event="Gear click" data-umami-event-item="Seeed XIAO nRF52840 + Wio-SX1262 kit" rel="sponsored noopener" target="_blank" href="https://link.amazon/B00YJ2kSc">
+        <a class="gear-card" id="xiao-kit" data-umami-event="Gear click" data-umami-event-item="Seeed XIAO nRF52840 + Wio-SX1262 kit" rel="sponsored noopener" target="_blank" href="https://link.amazon/B00YJ2kSc">
           <span class="gear-tag">Long battery life</span>
           <h3>Seeed XIAO nRF52840 + Wio-SX1262 kit</h3>
           <p>A tiny, very low-power nRF52 board. It runs for days on a small battery, which makes it a good pocket
@@ -141,7 +151,7 @@
       <p class="intro">The antenna and its height matter more than anything else. An outdoor antenna on an N connector,
         fed through a short low-loss cable, makes a fixed node far more useful.</p>
       <div class="gear-grid">
-        <a class="gear-card" data-umami-event="Gear click" data-umami-event-item="ALFA AOA-915-5ACM outdoor antenna" rel="sponsored noopener" target="_blank" href="https://link.amazon/B06QqUMrH">
+        <a class="gear-card" id="alfa-antenna" data-umami-event="Gear click" data-umami-event-item="ALFA AOA-915-5ACM outdoor antenna" rel="sponsored noopener" target="_blank" href="https://link.amazon/B06QqUMrH">
           <span class="gear-tag">Top pick</span>
           <h3>ALFA AOA-915-5ACM outdoor antenna</h3>
           <p>A rugged 5 dBi omni antenna for 915 MHz with an N connector and a fiberglass radome. Built for permanent
@@ -208,7 +218,7 @@
           <p>500 mA charger boards that charge a single-cell lithium battery from a small solar panel.</p>
           <span class="gear-go">View on Amazon ↗</span>
         </a>
-        <a class="gear-card" data-umami-event="Gear click" data-umami-event-item="ACEIRMC CN3065 solar charger" rel="sponsored noopener" target="_blank" href="https://link.amazon/B0fAMikD5">
+        <a class="gear-card" id="aceirmc-cn3065" data-umami-event="Gear click" data-umami-event-item="ACEIRMC CN3065 solar charger" rel="sponsored noopener" target="_blank" href="https://link.amazon/B0fAMikD5">
           <h3>ACEIRMC CN3065 solar charger</h3>
           <p>Another listing of the same CN3065 charger board, from a different seller.</p>
           <span class="gear-go">View on Amazon ↗</span>
@@ -225,7 +235,7 @@
           <p>Single-cell 3.7 V holders for 18650 lithium cells.</p>
           <span class="gear-go">View on Amazon ↗</span>
         </a>
-        <a class="gear-card" data-umami-event="Gear click" data-umami-event-item="JST PH2.0 connectors, 30 pairs" rel="sponsored noopener" target="_blank" href="https://link.amazon/B0bZzJtQd">
+        <a class="gear-card" id="jst-ph2" data-umami-event="Gear click" data-umami-event-item="JST PH2.0 connectors, 30 pairs" rel="sponsored noopener" target="_blank" href="https://link.amazon/B0bZzJtQd">
           <h3>JST PH2.0 connectors, 30 pairs</h3>
           <p>Pre-wired male and female plugs, the battery connector most LoRa boards use.</p>
           <span class="gear-go">View on Amazon ↗</span>
