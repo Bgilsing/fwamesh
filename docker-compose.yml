@@ -9,7 +9,7 @@ services:
       TZ: America/Indiana/Indianapolis
       DISABLE_CADDY: "true"        # Pangolin will terminate TLS at go-live
       DISABLE_MOSQUITTO: "false"   # bundled broker, anonymous on 1883
-      GOMEMLIMIT: 768MiB
+      GOMEMLIMIT: 4GiB
     ports:
       - "8090:3000"   # CoreScope web UI / API / websocket (Caddy disabled -> app port directly)
       - "1883:1883"   # MQTT for observers (meshcoretomqtt)
